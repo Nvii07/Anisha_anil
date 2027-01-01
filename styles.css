@@ -1722,38 +1722,6 @@ body {
   opacity: 0.56;
 }
 
-.jf-credits {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.6;
-  color: rgba(242, 239, 233, 0.72);
-}
-
-.jf-credit-gemini {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.jf-credit-gemini svg {
-  color: #38bdf8;
-}
-
-.jf-credit-sep {
-  color: var(--pink-soft);
-}
-
-.jf-credits a {
-  transition: color 0.2s ease;
-}
-
-.jf-credits a:hover {
-  color: var(--pink-soft);
-}
-
 /* ── SCROLL REVEAL ────────────────────────────────────────────────────────── */
 .jf-rv {
   opacity: 0;

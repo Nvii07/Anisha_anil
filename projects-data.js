@@ -249,6 +249,34 @@ const PROJECTS_DATA = [
       "High-contrast classical serif"
     ]
   },
+  {
+    id: 22,
+    chapter: 1,
+    chapterName: "Poster Design",
+    number: "22",
+    title: "Cars: Lightning McQueen",
+    tagline: "Speed, chrome & #95 racing heritage",
+    type: "Fan Movie Poster",
+    format: "4:5 Social · 1600 × 2000",
+    tools: "Adobe Photoshop",
+    focus: "Automotive Lighting · Motion Blur",
+    featured: false,
+    thumb: "assets/works/work_22_lightning_mcqueen.jpg",
+    spread: "assets/works/work_22_lightning_mcqueen.jpg",
+    pageNum: 10,
+    description: "A high-energy Disney Pixar Cars tribute poster pairing a macro close-up of Lightning McQueen's whitewall racing tire and glossy #95 fender with a full-car hero shot, lens flare, and golden script typography.",
+    colorStory: [
+      { name: "Racing Red", hex: "#D91E18" },
+      { name: "Rust-eze Gold", hex: "#F5B82E" },
+      { name: "Asphalt Smoke", hex: "#1E242B" },
+      { name: "Track Flare", hex: "#FFF6EB" }
+    ],
+    callouts: [
+      "Macro racing wheel & fender reflection",
+      "Anamorphic lens flare & motion blur",
+      "Gold brush script & Cars badge lockup"
+    ]
+  },
 
   // CHAPTER 02: ADVERTISING & CAMPAIGNS
   {
@@ -600,7 +628,7 @@ const CHAPTERS_INFO = [
     id: 1,
     number: "01",
     title: "Poster Design",
-    worksCount: 9,
+    worksCount: 10,
     accent: "#E91E63",
     accentLight: "#FCE7F3",
     theme: "Stories told in a single frame. Personal, typographic and fan posters — exploring folklore, music, film and sport through bold composition, expressive type and considered colour."

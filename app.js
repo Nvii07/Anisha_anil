@@ -146,13 +146,16 @@
       )
       .join('');
 
-    const indexTileHtml = `
-      <div class="jf-poster-index-tile" id="poster-wall-index-btn" role="button" tabindex="0" aria-label="Open full 21-piece catalog index">
-        <span class="jf-poster-index-num">CH. 01 · 01–09</span>
+    const indexTileHtml =
+      posters.length % 5 !== 0
+        ? `
+      <div class="jf-poster-index-tile" id="poster-wall-index-btn" role="button" tabindex="0" aria-label="Open full ${PROJECTS_DATA.length}-piece catalog index">
+        <span class="jf-poster-index-num">CH. 01 · 01–${String(posters.length).padStart(2, '0')}</span>
         <span class="jf-poster-index-title">POSTER<br/>ARCHIVE</span>
         <span class="jf-poster-index-sub">Click any poster to inspect · View full index →</span>
       </div>
-    `;
+    `
+        : '';
 
     wall.innerHTML = tilesHtml + indexTileHtml;
   }
@@ -202,7 +205,7 @@
                   <span class="jf-avatar">A</span>
                   <span>
                     <b>@_suzume___._</b>
-                    <i>21 works · Graphic Design</i>
+                    <i>22 works · Graphic Design</i>
                   </span>
                 </div>
                 <div class="jf-feed-grid">
@@ -526,7 +529,8 @@
     document.getElementById('modal-tools').textContent = p.tools;
     document.getElementById('modal-focus').textContent = p.focus;
     document.getElementById('modal-desc').textContent = p.description;
-    document.getElementById('modal-counter').textContent = `${String(p.id).padStart(2, '0')} / ${String(PROJECTS_DATA.length).padStart(2, '0')}`;
+    const idx = PROJECTS_DATA.findIndex(item => item.id === id);
+    document.getElementById('modal-counter').textContent = `${String((idx >= 0 ? idx : 0) + 1).padStart(2, '0')} / ${String(PROJECTS_DATA.length).padStart(2, '0')}`;
 
     const calloutsEl = document.getElementById('modal-callouts');
     calloutsEl.innerHTML = p.callouts?.length
@@ -552,10 +556,9 @@
   }
 
   function stepModal(delta) {
-    let next = activeId + delta;
-    if (next < 1) next = PROJECTS_DATA.length;
-    if (next > PROJECTS_DATA.length) next = 1;
-    openLightbox(next);
+    const idx = PROJECTS_DATA.findIndex(item => item.id === activeId);
+    const nextIdx = ((idx >= 0 ? idx : 0) + delta + PROJECTS_DATA.length) % PROJECTS_DATA.length;
+    openLightbox(PROJECTS_DATA[nextIdx].id);
   }
 
   function initLightbox() {
